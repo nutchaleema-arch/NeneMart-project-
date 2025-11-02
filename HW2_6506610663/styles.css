@@ -1,0 +1,127 @@
+/* External CSS - styles.css */
+
+/* Reset และ General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: 'Noto Sans Thai', sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Grid Layout */
+.item-H {
+    grid-area: header;
+    min-height: 100px;
+}
+
+.item-L {
+    grid-area: lside;
+    min-height: 420px;
+}
+
+.item-M {
+    grid-area: main;
+    min-height: 420px;
+}
+
+.item-F {
+    grid-area: footer;
+    min-height: 50px;
+}
+
+.gridcontainer {
+    display: grid;
+    grid-template-areas:
+        'header header header header header'
+        'lside main main main main'
+        'footer footer footer footer footer';
+    background-color: #ffffff;
+    grid-gap: 15px;
+    padding: 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.item {
+    background-color: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Header Styles */
+.item-H {
+    background: linear-gradient(135deg, #2c5f2d 0%, #97cc04 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.logo h1 {
+    font-size: 36px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Left Bar Styles */
+.item-L {
+    background: #ffffff;
+}
+
+.item-L nav a {
+    display: block;
+    padding: 12px 15px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.item-L nav a:hover {
+    background: #97cc04;
+    color: white;
+    transform: translateX(5px);
+}
+
+/* Main Content Styles */
+.item-M {
+    background: #ffffff;
+}
+
+/* Footer Styles */
+.item-F {
+    background: linear-gradient(135deg, #2c5f2d 0%, #97cc04 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-F address {
+    color: white;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .gridcontainer {
+        grid-template-areas:
+            'header'
+            'lside'
+            'main'
+            'footer';
+        grid-template-columns: 1fr;
+    }
+    
+    .product-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
